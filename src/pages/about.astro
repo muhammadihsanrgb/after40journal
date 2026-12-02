@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, TOPICS } from '../consts';
+---
+
+<Base title={`About — After 40 Journal`} description="Who writes After 40 Journal, how we write, and how the site is funded.">
+  <main>
+    <div class="wrap">
+      <div class="page-head">
+        <span class="kicker">About</span>
+        <h1>About this journal</h1>
+        <p class="standfirst" style="font-size: 20px; color: var(--text-soft);">
+          Plain answers for men over 40 — without the sales page, and without the doctor's leaflet.
+        </p>
+      </div>
+
+      <div class="prose">
+        <p>
+          After 40 Journal started from a simple frustration: most information aimed at men over 40
+          is either a sales page dressed up as an article, or a leaflet that tells you nothing you
+          can act on. This site is the middle ground — short, plain notes about what actually changes
+          in a man's body after 40, and what the research and everyday experience suggest you can do
+          about it.
+        </p>
+
+        <h2>How we write</h2>
+        <ul>
+          <li>No promises of a cure, a fix, or a guaranteed result. Bodies vary.</li>
+          <li>No medical claims we can't point to a study or a sensible mechanism for.</li>
+          <li>Nothing here replaces your doctor. If something feels wrong, get it checked.</li>
+          <li>When we recommend a product, we say so plainly and explain why — including who it is not for.</li>
+        </ul>
+
+        <h2>How we review</h2>
+        <p>
+          Every note is checked against primary research where it exists, and written in plain
+          language before it goes live. Where evidence is thin or mixed, we say that instead of
+          rounding it up into certainty.
+        </p>
+
+        <h2>What we cover</h2>
+        <ul>
+          {TOPICS.map((t) => <li><strong>{t.label}</strong> — {t.blurb}</li>)}
+        </ul>
+
+        <h2>How the site is funded</h2>
+        <p>
+          Some links on this site are affiliate links. If you buy something through them, the
+          retailer pays us a commission — the price you pay stays the same. That's how the writing
+          stays free. We don't accept payment for a positive review, and we name the downsides.
+        </p>
+        <p class="disclosure" style="border-top: none; padding-top: 0;">{SITE.disclosure}</p>
+      </div>
+    </div>
+  </main>
+</Base>

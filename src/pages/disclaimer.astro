@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../consts';
+---
+
+<Base title="Disclaimer — After 40 Journal" description="Medical and affiliate disclaimers for After 40 Journal.">
+  <main>
+    <div class="wrap">
+      <div class="page-head">
+        <span class="kicker">Legal</span>
+        <h1>Disclaimer</h1>
+      </div>
+
+      <div class="prose">
+        <h2>Not medical advice</h2>
+        <p>
+          The content on After 40 Journal is for general information and education only. It is not
+          medical advice, diagnosis or treatment, and it is not a substitute for consulting a
+          qualified healthcare professional. Always speak to your doctor or pharmacist before
+          starting any supplement, especially if you take prescription medication, have a medical
+          condition, or are preparing for surgery.
+        </p>
+        <p>
+          Statements about dietary supplements on this site have not been evaluated by the Food and
+          Drug Administration (FDA). No product mentioned here is intended to diagnose, treat, cure
+          or prevent any disease.
+        </p>
+
+        <h2>Results vary</h2>
+        <p>
+          Any experience described on this site is one person's account. Your results may be
+          different. We do not guarantee any outcome.
+        </p>
+
+        <h2>Affiliate disclosure</h2>
+        <p>{SITE.disclosure}</p>
+
+        <h2>External links</h2>
+        <p>
+          We are not responsible for the content, claims or privacy practices of third-party
+          websites we link to. Always read a seller's own terms, refund policy and ingredient list
+          before buying.
+        </p>
+      </div>
+    </div>
+  </main>
+</Base>
