@@ -15,6 +15,14 @@ So `main` is production: nothing goes there without review.
 If a build fails, Cloudflare keeps the previous deployment live — a broken
 article can never take the site down.
 
+## What the pull request must say
+
+Every PR that touches an article names, in its description:
+
+- the articles added or changed;
+- whether a `hoplink` was added or changed, and if so, **which offer it points to**
+  (merchant and product name). A raw URL does not tell a reviewer what the offer is.
+
 ## What a reviewer checks
 
 - The article reads as a human wrote it: no filler, no keyword stuffing.
@@ -23,7 +31,17 @@ article can never take the site down.
 - The affiliate disclosure is present and visible above the first HopLink.
 - There is no promise of a cure, a diagnosis, or a guaranteed result —
   only educational framing.
-- The HopLink points at the intended offer and opens correctly.
+- **When a `hoplink` is present, the reviewer clicks it** and confirms:
+  - it opens the offer named in the PR description;
+  - it resolves to the intended merchant, not an error page, a parked domain,
+    or a different product;
+  - the HopLink tracking ID is the correct affiliate account.
+  Reading the markdown is not enough — the URL has to be followed.
 - The front matter is complete (`title`, `description`, `topic`, `pubDate`).
 
 Only when all of the above hold does the reviewer approve.
+
+## Note on the local working copy
+
+The folder on the writer's computer is only a convenience. `main` on GitHub is the source of
+truth: when they disagree, GitHub wins and the local copy is brought back in line.
