@@ -1,0 +1,90 @@
+---
+import '../styles/global.css';
+import { SITE, TOPICS } from '../consts';
+
+interface Props {
+  title: string;
+  description?: string;
+  type?: string;
+  publishedDate?: string;
+}
+
+const { title, description = SITE.tagline, type = 'website' } = Astro.props;
+const year = new Date().getFullYear();
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <title>{title}</title>
+
+    <meta property="og:site_name" content={SITE.title} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: SITE.title,
+      url: SITE.url,
+      description: SITE.tagline,
+    })} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap-wide">
+        <a class="brand" href="/">After 40 <span>Journal</span></a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="/articles/">All articles</a>
+          {TOPICS.map((t) => <a href={`/topics/${t.slug}/`}>{t.label}</a>)}
+          <a href="/about/">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <slot />
+
+    <footer class="site-footer">
+      <div class="wrap-wide">
+        <div>
+          <a class="brand" href="/">After 40 <span>Journal</span></a>
+          <p>
+            Plain-talk notes on energy, prostate health, hormones and staying capable after 40.
+            Written for men who'd rather understand the why than buy another bottle of hype.
+          </p>
+          <p>
+            <strong>Affiliate disclosure:</strong> some links on this site are affiliate links. If you
+            buy through them we may earn a commission at no extra cost to you.
+          </p>
+        </div>
+        <nav aria-label="Footer">
+          <a href="/articles/">All articles</a>
+          {TOPICS.map((t) => <a href={`/topics/${t.slug}/`}>{t.label}</a>)}
+          <a href="/about/">About</a>
+          <a href="/disclaimer/">Disclaimer</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="/sitemap-index.xml">Sitemap</a>
+        </nav>
+      </div>
+      <div class="wrap-wide">
+        <div class="footer-legal">
+          <span>&copy; {year} After 40 Journal. For information only — not medical advice.</span>
+          <span>Independent. Reader-supported.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { TOPICS, readingTime } from '../../consts';
+
+const posts = (await getCollection('articles', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const topicLabel = (slug: string) => TOPICS.find((tt) => tt.slug === slug)?.label ?? 'Notes';
+---
+
+<Base title="All articles — After 40 Journal" description="Every note on energy, prostate health, hormones and staying capable after 40.">
+  <main>
+    <div class="wrap">
+      <div class="section-head">
+        <h1>All articles</h1>
+        <span>{posts.length} notes</span>
+      </div>
+      <div class="cards">
+        {posts.map((post) => (
+          <a class="card" href={`/articles/${post.slug}/`}>
+            <div>
+              <div class="card-meta">
+                <span class="label">{topicLabel(post.data.topic)}</span>
+                <span class="dot">·</span>
+                <span>{readingTime(post.body)} min read</span>
+              </div>
+              <h3>{post.data.title}</h3>
+              <p>{post.data.description}</p>
+            </div>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </main>
+</Base>

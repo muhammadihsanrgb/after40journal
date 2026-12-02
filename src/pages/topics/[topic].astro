@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { TOPICS, readingTime } from '../../consts';
+
+export async function getStaticPaths() {
+  return TOPICS.map((t) => ({ params: { topic: t.slug }, props: { topic: t } }));
+}
+
+const { topic } = Astro.props;
+const posts = (await getCollection('articles', ({ data }) => !data.draft && data.topic === topic.slug))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<Base title={`${topic.label} — After 40 Journal`} description={topic.blurb}>
+  <main>
+    <div class="wrap">
+      <div class="section-head">
+        <h1>{topic.label}</h1>
+        <span>{posts.length} notes</span>
+      </div>
+      <p class="lede" style="margin-bottom: 28px;">{topic.blurb}</p>
+      <div class="cards">
+        {posts.map((post) => (
+          <a class="card" href={`/articles/${post.slug}/`}>
+            <div>
+              <div class="card-meta"><span>{readingTime(post.body)} min read</span></div>
+              <h3>{post.data.title}</h3>
+              <p>{post.data.description}</p>
+            </div>
+            <span class="card-arrow" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </main>
+</Base>
